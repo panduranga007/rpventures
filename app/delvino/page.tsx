@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import { Wheat, Leaf, Coffee, Globe, MapPin, Phone, Mail, Menu } from "lucide-react";
+import { useState } from "react";
+import { Wheat, Leaf, Coffee, Globe, MapPin, Phone, Mail, Menu, X } from "lucide-react";
 import { DelvinoLogo } from "../components/logos";
 import { DelvinoForm } from "../components/delvino-form";
 
 export default function DelvinoHome() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-neutral-50 flex flex-col">
       {/* Header */}
@@ -24,11 +29,23 @@ export default function DelvinoHome() {
             <Link href="#contact" className="hover:text-amber-700 transition">Contact Us</Link>
           </nav>
           <div className="md:hidden">
-            <button className="text-neutral-500 hover:text-neutral-900">
-              <Menu className="w-6 h-6" />
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-neutral-500 hover:text-neutral-900 focus:outline-none"
+            >
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
+
+        {/* Mobile Nav Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t border-neutral-100 py-4 px-6 flex flex-col gap-4 shadow-lg absolute w-full">
+            <Link href="/delvino" onClick={() => setIsMenuOpen(false)} className="text-amber-700 font-bold">Home</Link>
+            <Link href="#products" onClick={() => setIsMenuOpen(false)} className="text-neutral-600 font-medium">Products</Link>
+            <Link href="#contact" onClick={() => setIsMenuOpen(false)} className="text-neutral-600 font-medium">Contact Us</Link>
+          </div>
+        )}
       </header>
 
       {/* Hero */}

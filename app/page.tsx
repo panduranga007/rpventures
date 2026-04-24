@@ -5,7 +5,7 @@ import { LogoutButton } from "./components/logout-button";
 
 export default function Home() {
   return (
-    <div className="h-screen w-full flex flex-col md:flex-row overflow-hidden font-sans">
+    <div className="min-h-screen w-full flex flex-col md:flex-row md:overflow-hidden font-sans bg-black">
       
       {/* Central Director Badge (Absolute Center) */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-white p-5 rounded-3xl shadow-2xl border-4 border-white hidden md:flex flex-col items-center justify-center max-w-xs text-center transform hover:scale-105 transition-transform group">
@@ -50,7 +50,7 @@ export default function Home() {
       </div>
 
       {/* Delvino Side */}
-      <div className="relative w-full md:w-1/2 h-[50vh] md:h-screen bg-stone-950 group transition-all duration-700 ease-in-out md:hover:w-[60%] flex items-center justify-center overflow-hidden">
+      <div className="relative w-full md:w-1/2 flex-1 min-h-[50vh] md:h-screen bg-stone-950 group transition-all duration-700 ease-in-out md:hover:w-[60%] flex items-center justify-center overflow-hidden py-16 md:py-0">
         {/* Background Image/Pattern */}
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80')] opacity-20 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" />
         <div className="absolute inset-0 bg-stone-950/80 group-hover:bg-stone-900/60 transition-colors duration-500" />
@@ -72,7 +72,7 @@ export default function Home() {
       </div>
 
       {/* SOL Side */}
-      <div className="relative w-full md:w-1/2 h-[50vh] md:h-screen bg-indigo-950 group transition-all duration-700 ease-in-out md:hover:w-[60%] flex items-center justify-center overflow-hidden">
+      <div className="relative w-full md:w-1/2 flex-1 min-h-[50vh] md:h-screen bg-indigo-950 group transition-all duration-700 ease-in-out md:hover:w-[60%] flex items-center justify-center overflow-hidden py-16 md:py-0">
         {/* Background Image/Pattern */}
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80')] opacity-20 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" />
         <div className="absolute inset-0 bg-indigo-950/80 group-hover:bg-indigo-900/60 transition-colors duration-500" />

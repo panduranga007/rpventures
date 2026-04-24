@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import { Briefcase, MapPin, Phone, Mail, FileText, Route, TrendingDown, Package } from "lucide-react";
+import { useState } from "react";
+import { Briefcase, MapPin, Phone, Mail, FileText, Route, TrendingDown, Package, Menu, X } from "lucide-react";
 import { SolLogo } from "../components/logos";
 import { SolForm } from "../components/sol-form";
 
 export default function SolHome() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Header */}
@@ -18,12 +23,33 @@ export default function SolHome() {
               <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Business Consulting</p>
             </div>
           </div>
+
+          {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
             <Link href="/sol" className="text-indigo-700">Home</Link>
             <Link href="#services" className="hover:text-indigo-700 transition">Services</Link>
             <Link href="#contact" className="hover:text-indigo-700 transition">Contact</Link>
           </nav>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-slate-500 hover:text-slate-900 focus:outline-none"
+            >
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Nav Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t border-slate-100 py-4 px-6 flex flex-col gap-4 shadow-lg absolute w-full">
+            <Link href="/sol" onClick={() => setIsMenuOpen(false)} className="text-indigo-700 font-medium">Home</Link>
+            <Link href="#services" onClick={() => setIsMenuOpen(false)} className="text-slate-600 font-medium">Services</Link>
+            <Link href="#contact" onClick={() => setIsMenuOpen(false)} className="text-slate-600 font-medium">Contact</Link>
+          </div>
+        )}
       </header>
 
       {/* Hero */}
@@ -74,53 +100,55 @@ export default function SolHome() {
       </section>
 
       {/* Principal Consultant Profile */}
-      <section className="py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
-          <div className="sticky top-24">
-            <div className="text-sm font-bold text-indigo-600 tracking-widest uppercase mb-2">Leadership</div>
-            <h2 className="text-4xl font-black text-slate-900 mb-4">Ramakrishna RP</h2>
-            <h3 className="text-xl text-slate-600 mb-6">Principal Consultant & Supply Chain Leader</h3>
-            <p className="text-slate-600 leading-relaxed mb-6">
+      <section className="py-16 md:py-24 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-start">
+          <div className="lg:sticky lg:top-24 mb-10 lg:mb-0">
+            <div className="text-sm font-bold text-indigo-600 tracking-widest uppercase mb-4">Leadership</div>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">Ramakrishna RP</h2>
+            <h3 className="text-lg md:text-xl text-slate-600 mb-6">Principal Consultant & Supply Chain Leader</h3>
+            <p className="text-slate-600 leading-relaxed mb-8">
               A seasoned logistics professional with over 20+ years of hands-on leadership experience across e-commerce transportation, express logistics, freight forwarding, and multi-location warehouse operations exceeding 1.5 lakh SQMT.
             </p>
-            <div className="flex flex-wrap gap-2">
-              <span className="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-full">Lean Six Sigma Green Belt</span>
-              <span className="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-full">M.Com (Foreign Trade)</span>
-              <span className="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-full">IIT Delhi Certification</span>
+            <div className="flex flex-wrap gap-3">
+              <span className="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-bold rounded-full">Lean Six Sigma Green Belt</span>
+              <span className="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-bold rounded-full">M.Com (Foreign Trade)</span>
+              <span className="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-bold rounded-full">IIT Delhi Certification</span>
             </div>
           </div>
           
-          <div className="space-y-8">
-            <h3 className="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-4">Career Highlights</h3>
+          <div className="w-full bg-slate-50 p-6 md:p-10 rounded-3xl border border-slate-100">
+            <h3 className="text-2xl font-bold text-slate-900 mb-8 border-b border-slate-200 pb-4">Career Highlights</h3>
             
-            <div className="relative pl-8 before:absolute before:inset-y-0 before:left-2 before:w-[2px] before:bg-indigo-100">
-              <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white shadow-sm" />
-              <h4 className="text-lg font-bold text-slate-900">Sr Manager - Logistics & Supply Chain</h4>
-              <p className="text-sm text-indigo-600 font-bold mb-2">Flipkart • Oct 2015 - Feb 2025 (9+ Years)</p>
-              <p className="text-sm text-slate-600">Led day-to-day operations of high-capacity fulfillment centers, sortation hubs, and first/last mile operations. Directed technology system implementations including ERP/WMS systems.</p>
-            </div>
+            <div className="space-y-10">
+              <div className="relative pl-8 before:absolute before:inset-y-0 before:left-2 before:w-[2px] before:bg-indigo-200">
+                <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-indigo-600 border-4 border-slate-50 shadow-sm" />
+                <h4 className="text-xl font-bold text-slate-900">Sr Manager - Logistics & Supply Chain</h4>
+                <p className="text-md text-indigo-600 font-bold mb-3">Flipkart • Oct 2015 - Feb 2025 (9+ Years)</p>
+                <p className="text-slate-600 leading-relaxed">Led day-to-day operations of high-capacity fulfillment centers, sortation hubs, and first/last mile operations. Directed technology system implementations including ERP/WMS systems.</p>
+              </div>
 
-            <div className="relative pl-8 before:absolute before:inset-y-0 before:left-2 before:w-[2px] before:bg-indigo-100">
-              <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm" />
-              <h4 className="text-lg font-bold text-slate-900">Chief Operating Officer</h4>
-              <p className="text-sm text-slate-500 font-bold mb-2">Bulk Distributors Limited • 2025</p>
-              <p className="text-sm text-slate-600">Provided strategic direction for multi-location warehouse operations spanning 150,000+ SQMT. Reported directly to MD/CEO.</p>
-            </div>
+              <div className="relative pl-8 before:absolute before:inset-y-0 before:left-2 before:w-[2px] before:bg-indigo-200">
+                <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-slate-400 border-4 border-slate-50 shadow-sm" />
+                <h4 className="text-xl font-bold text-slate-900">Chief Operating Officer</h4>
+                <p className="text-md text-slate-500 font-bold mb-3">Bulk Distributors Limited • 2025</p>
+                <p className="text-slate-600 leading-relaxed">Provided strategic direction for multi-location warehouse operations spanning 150,000+ SQMT. Reported directly to MD/CEO.</p>
+              </div>
 
-            <div className="relative pl-8 before:absolute before:inset-y-0 before:left-2 before:w-[2px] before:bg-indigo-100">
-              <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm" />
-              <h4 className="text-lg font-bold text-slate-900">Head of Operations & Supply Chain</h4>
-              <p className="text-sm text-slate-500 font-bold mb-2">Gati, BlueDart (DHL), Reliance Retail, Redington</p>
-              <p className="text-sm text-slate-600">Extensive background heading regional and international distribution networks across West Africa, Asia, and India, with direct P&L ownership.</p>
-            </div>
-            
-            <div className="relative pl-8">
-               <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm" />
-               <h4 className="text-lg font-bold text-slate-900">Honors & Awards</h4>
-               <p className="text-sm text-slate-600 mt-2">
-                 🏆 Best Performer for Supply Chain Management (2013) <br/>
-                 🏆 Best Performance Award - South Zone
-               </p>
+              <div className="relative pl-8 before:absolute before:inset-y-0 before:left-2 before:w-[2px] before:bg-indigo-200">
+                <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-slate-400 border-4 border-slate-50 shadow-sm" />
+                <h4 className="text-xl font-bold text-slate-900">Head of Operations & Supply Chain</h4>
+                <p className="text-md text-slate-500 font-bold mb-3">Gati, BlueDart (DHL), Reliance Retail, Redington</p>
+                <p className="text-slate-600 leading-relaxed">Extensive background heading regional and international distribution networks across West Africa, Asia, and India, with direct P&L ownership.</p>
+              </div>
+              
+              <div className="relative pl-8">
+                 <div className="absolute left-0 top-1 w-4 h-4 rounded-full bg-amber-400 border-4 border-slate-50 shadow-sm" />
+                 <h4 className="text-xl font-bold text-slate-900">Honors & Awards</h4>
+                 <p className="text-slate-600 mt-3 space-y-2">
+                   <span className="block">🏆 Best Performer for Supply Chain Management (2013)</span>
+                   <span className="block">🏆 Best Performance Award - South Zone</span>
+                 </p>
+              </div>
             </div>
           </div>
         </div>
@@ -213,7 +241,7 @@ export default function SolHome() {
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-indigo-500" />
-                <a href="mailto:Solbusinessconsulting@gmail.com" className="hover:text-indigo-400 transition">Solbusinessconsulting@gmail.com</a>
+                <a href="mailto:solbusinessconsulting@gmail.com" className="hover:text-indigo-400 transition">solbusinessconsulting@gmail.com</a>
               </div>
             </div>
           </div>
