@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Briefcase, MapPin, Phone, Mail, FileText, Route, TrendingDown, Package } from "lucide-react";
 import { SolLogo } from "../components/logos";
+import { SolForm } from "../components/sol-form";
 
 export default function SolHome() {
   return (
@@ -170,29 +171,7 @@ export default function SolHome() {
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-slate-900 mb-4">Start the Conversation</h2>
           <p className="text-slate-600 mb-8">Ready to elevate your business? Reach out for an initial consultation.</p>
-          <form className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-            <div className="space-y-1">
-              <label className="text-sm font-medium text-slate-700">Full Name</label>
-              <input type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="John Doe" />
-            </div>
-            <div className="space-y-1">
-              <label className="text-sm font-medium text-slate-700">Company</label>
-              <input type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Acme Corp" />
-            </div>
-            <div className="space-y-1 sm:col-span-2">
-              <label className="text-sm font-medium text-slate-700">Email Address</label>
-              <input type="email" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="john@example.com" />
-            </div>
-            <div className="space-y-1 sm:col-span-2">
-              <label className="text-sm font-medium text-slate-700">Describe Your Challenge</label>
-              <textarea rows={4} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="We are looking to..." />
-            </div>
-            <div className="sm:col-span-2 mt-2">
-              <button type="button" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition-colors">
-                Send Message
-              </button>
-            </div>
-          </form>
+          <SolForm />
         </div>
       </section>
 

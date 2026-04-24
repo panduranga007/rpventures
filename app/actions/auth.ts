@@ -24,5 +24,4 @@ export async function loginAction(passcode: string) {
 export async function logoutAction() {
   const cookieStore = await cookies();
   cookieStore.delete('director_auth');
-  redirect('/login');
 }

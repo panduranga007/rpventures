@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, LogOut } from "lucide-react";
-import { logoutAction } from "./actions/auth";
+import { ArrowRight } from "lucide-react";
 import { DelvinoLogo, SolLogo } from "./components/logos";
+import { LogoutButton } from "./components/logout-button";
 
 export default function Home() {
   return (
@@ -12,11 +12,12 @@ export default function Home() {
         <div className="w-16 h-16 bg-slate-900 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-3 shadow-[0_0_15px_rgba(0,0,0,0.2)] relative">
           R
           {/* Logout button appears on hover */}
-          <form action={logoutAction} className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-[60]">
-            <button type="submit" className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-red-600 transition-colors cursor-pointer disabled:opacity-50" title="Log Out">
-              <LogOut className="w-4 h-4 ml-1" />
-            </button>
-          </form>
+          <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-[60]">
+            <LogoutButton 
+              className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-red-600 transition-colors cursor-pointer" 
+              iconClassName="w-4 h-4 ml-1" 
+            />
+          </div>
         </div>
         <div className="w-full">
           <h1 className="text-lg font-black whitespace-nowrap text-slate-900">Ramakrishna RP</h1>
@@ -33,11 +34,12 @@ export default function Home() {
 
       {/* Mobile Title (Shows only on mobile) */}
       <div className="md:hidden flex flex-col items-center bg-slate-900 text-white p-6 text-center z-10 shadow-md relative">
-         <form action={logoutAction} className="absolute top-4 right-4 z-50">
-            <button type="submit" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer" title="Log Out">
-              <LogOut className="w-5 h-5 ml-1" />
-            </button>
-         </form>
+         <div className="absolute top-4 right-4 z-50">
+            <LogoutButton 
+              className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer" 
+              iconClassName="w-5 h-5 ml-1" 
+            />
+         </div>
          <h1 className="text-xl font-black">Ramakrishna RP</h1>
          <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Director Hub</p>
          <p className="text-xs text-slate-300 mb-4">20+ Years Global Supply Chain | Ex-Flipkart, DHL, Reliance</p>

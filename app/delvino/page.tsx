@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Wheat, Leaf, Coffee, Globe, MapPin, Phone, Mail, Menu } from "lucide-react";
 import { DelvinoLogo } from "../components/logos";
+import { DelvinoForm } from "../components/delvino-form";
 
 export default function DelvinoHome() {
   return (
@@ -112,29 +113,7 @@ export default function DelvinoHome() {
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-neutral-900 mb-4">Request a Quote</h2>
           <p className="text-neutral-600 mb-8">Interested in bulk orders? Fill out the form below and our team will get back to you promptly.</p>
-          <form className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-            <div className="space-y-1">
-              <label className="text-sm font-medium text-neutral-700">Full Name</label>
-              <input type="text" className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="John Doe" />
-            </div>
-            <div className="space-y-1">
-              <label className="text-sm font-medium text-neutral-700">Company Name</label>
-              <input type="text" className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Acme Corp" />
-            </div>
-            <div className="space-y-1 sm:col-span-2">
-              <label className="text-sm font-medium text-neutral-700">Email Address</label>
-              <input type="email" className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="john@example.com" />
-            </div>
-            <div className="space-y-1 sm:col-span-2">
-              <label className="text-sm font-medium text-neutral-700">Product Interest & Quantity</label>
-              <textarea rows={4} className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="I am interested in..." />
-            </div>
-            <div className="sm:col-span-2 mt-2">
-              <button type="button" className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-4 rounded-xl transition-colors">
-                Submit Inquiry
-              </button>
-            </div>
-          </form>
+          <DelvinoForm />
         </div>
       </section>
 
